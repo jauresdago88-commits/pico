@@ -1,14 +1,21 @@
-# PICO Spatial MVP (Draft 1363313)
+# PICO Spatial MVP — Human-in-the-Loop Cockpit
 
-## Status
-- [ ] Spatial Hello World builds and installs on PICO emulator
-- [ ] Single agentic flow + local mock fallback
-- [ ] Required Devpost fields verified (no secrets in repo)
+Technical MVP built for the **PICO Space Program** hackathon (Devpost ID: `1363313`, deadline: February 1, 2027).
 
-## Setup & Build
-Follow the PICO Native Spatial SDK setup from your developer portal (exact SDK/CLI versions not pinned here).
+## Architecture
+- **Namespace:** `com.pico.spatialmvp`
+- **Core modules:**
+  - `MainActivity.kt` — minimal Android entry point (mock-ready)
+  - `cockpit/CockpitFlow.kt` — human-in-the-loop approval model (`CockpitAction`)
+- **CI/CD:** GitHub Actions (`.github/workflows/build-apk.yml`) with Java 17 (`actions/setup-java@v5`)
 
-## Test on Emulator
-1. Install the generated APK on the emulator.
-2. Open the app and verify the main panel renders.
-3. Run the sample prompt (or toggle local mock mode if offline).
+## Current Status
+- [x] Repository initialized and linked to `main`
+- [x] Android/Kotlin skeleton integrated and CI-verified
+- [x] `app/build.gradle.kts` prepared for PICO Native Spatial SDK
+- [x] Human-in-the-loop cockpit approval model committed (`CockpitFlow.kt`)
+- [ ] Add PICO Native Spatial SDK Maven/AAR credentials from the developer portal
+- [ ] Finalize Devpost submission (`1363313`)
+
+## Workflow
+Built strictly from Termux with git-centric versioning and CI verification on every push to `main`.
