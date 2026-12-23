@@ -1,0 +1,5 @@
+{
+  "prompt": "Check release readiness for ticket OPS-101",
+  "tool_result": "All checks mock-verified in offline mode",
+  "requires_human_approval": true
+}

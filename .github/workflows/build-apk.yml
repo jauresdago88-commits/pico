@@ -1,0 +1,22 @@
+name: Build PICO Spatial MVP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check project skeleton
+        run: |
+          ls -la
+          test -f mocks/sample_flow.json
+      # TODO: Add PICO Native Spatial SDK / Maven config from your developer portal,
+      # then run: ./gradlew assembleDebug (or your SDK CLI build command).
