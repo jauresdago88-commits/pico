@@ -1,10 +1,8 @@
 name: Build PICO Spatial MVP
-
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,9 +12,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Check project skeleton
-        run: |
-          ls -la
-          test -f mocks/sample_flow.json
-      # TODO: Add PICO Native Spatial SDK / Maven config from your developer portal,
-      # then run: ./gradlew assembleDebug (or your SDK CLI build command).
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: gradle testDebugUnitTest assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

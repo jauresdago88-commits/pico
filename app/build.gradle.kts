@@ -35,3 +35,8 @@ dependencies {
     // TODO: Remplacer par la dépendance exacte et la version du PICO Native Spatial SDK
     // implementation("com.picovr.spatial:spatial-sdk:<VERSION_PORTAIL_PICO>")
 }
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation(kotlin("test-junit"))
+}
