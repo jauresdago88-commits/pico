@@ -25,11 +25,11 @@ class MainActivity : Activity() {
         }
 
         val toggleButton = Button(this).apply {
-            text = "Approuver opérateur"
+            text = "Approve as operator"
             setOnClickListener {
                 approvedByOperator = !approvedByOperator
                 statusView.text = action.evaluateApproval(approvedByOperator)
-                text = if (approvedByOperator) "Révoquer approbation" else "Approuver opérateur"
+                text = if (approvedByOperator) "Revoke approval" else "Approve as operator"
             }
         }
 
